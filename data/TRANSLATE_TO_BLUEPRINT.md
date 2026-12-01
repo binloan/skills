@@ -255,3 +255,11 @@ Status after the first build:
 - The skill installs and runs without this blueprint and without the submodule.
 - The upstream licence and notice ship with each skill, and `data/claude-translation-skill/` is untouched.
 - Rules follow the Skill production rules: positive phrasing, short title then full rule, supporting files linked at the step that needs them.
+
+## Fast German skill
+
+`translate-to-german-fast` is a separately installable skill for direct translation. Its entry point uses short named rules and paired examples for register, factual fidelity, and document structure.
+
+- Translate and self-check in the active session with zero subagents. Keep routine decisions in context and return pasted text directly in chat.
+- Snapshot the German reference, Python helpers, upstream licence, and notice from `translate-to-german`. For files, use the same DOCX segment handling and final structure checks. Put material uncertainties in a brief delivery note.
+- Use the local human-authored fixtures described under [Test material](#test-material). See the [fast skill plan](../plans/translate-to-german-fast.md) for verification and timing results.

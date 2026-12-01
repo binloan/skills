@@ -1,6 +1,6 @@
 # Project scripts
 
-Run these commands from the repository root. The skill ships with both scripts.
+Run these commands from the repository root. Both German translation skills ship with these scripts. To use the fast skill’s copies, replace `skills/translate-to-german/` with `skills/translate-to-german-fast/`.
 
 | Script | Purpose | Example |
 | --- | --- | --- |

@@ -10,6 +10,7 @@ Run the command for the skill you want in your project.
 npx skills add binloan/skills --skill masterskill
 npx skills add binloan/skills --skill masterskill-migration
 npx skills add binloan/skills --skill translate-to-german
+npx skills add binloan/skills --skill translate-to-german-fast
 ```
 
 To install from a local checkout, replace `binloan/skills` with the path to that checkout.
@@ -35,6 +36,12 @@ The agent maps script callers, records the current checks, and verifies each rev
 > Use translate-to-german to translate this document into German.
 
 The skill translates the text, checks the result independently, and returns it with a review. See the [translation guide](docs/translate-to-german.md) for supported formats.
+
+### translate-to-german-fast
+
+> Use translate-to-german-fast to translate this into German.
+
+Get a direct translation in the active session with a brief self-check and structure checks for files. See the [translation guide](docs/translate-to-german.md) for both workflows.
 
 ## Rules
 
