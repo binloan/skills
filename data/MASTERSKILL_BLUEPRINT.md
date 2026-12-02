@@ -70,13 +70,13 @@ Use required lint checks for every rule lint can enforce. Put the remaining rule
 
 **Use project scripts**
 
-Use scripts for repeated file searches, vector generation, resource downloads, dataset or backend changes, and any action that needs testing before live use.
+Use project scripts for repeated file searches, vector generation, downloads, data or backend changes, and work that needs testing before live use. Keep scripts in `scripts/` and document their purpose and commands in `scripts/SCRIPTS.md`. Link the index from `AGENTS.md`.
 
-Reuse or create scripts in `scripts/` using a project-appropriate language. List each script’s purpose and run command in `scripts/SCRIPTS.md`. Link the index from `AGENTS.md`.
+Test data and backend changes locally or in a test environment first. Get explicit user approval for the live target before running the script there.
 
-> ✅ The agent scripts a dataset update, documents it in `SCRIPTS.md`, and tests it on sample data.
+> ✅ Tests the update on sample data and gets approval before running it on live data.
 >
-> ❌ The agent runs the update directly against live data.
+> ❌ Tests the update and runs it on live data without approval.
 
 **Keep working files out of Git**
 
