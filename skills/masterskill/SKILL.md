@@ -31,9 +31,15 @@ The first time you use `masterskill` in a project, put this instruction at the t
 
 Before coding, write the proposed approach and steps in `plans/<plan-name>.md`. Track progress in that plan. Create and maintain `plans/STATE.md` as an index of active, pending, and completed plans. Link to it from `AGENTS.md`. When picking up work, use the index to find the plan that matches the request, verify progress, and continue from there.
 
+Keep unstarted plans in `plans/open/`, active plans in `plans/`, and completed plans in `plans/done/`. When a plan changes status, move it and update `plans/STATE.md`.
+
 > ✅ One agent writes the export plan, marks it active, and records the finished CSV writer. The next agent finds the plan through `STATE.md`, verifies the writer, finishes the tests, and marks the plan complete.
 >
 > ❌ One agent builds the CSV writer and tracks progress in chat. The next agent starts from scratch and builds the writer again.
+
+> ✅ Moves the finished plan to `plans/done/` and updates its status and link.
+>
+> ❌ Marks the plan done but leaves it in `plans/`.
 
 **Flag issues whenever you find them**
 
@@ -52,6 +58,14 @@ Before coding, read `codestyle/STYLE.md` and follow its guidance for the languag
 > ✅ The agent follows the TypeScript guide, warns that the React guide is missing, and continues coding.
 >
 > ❌ The agent finds the TypeScript guide but stops work because the React guide is missing.
+
+**Enforce rules with lint checks**
+
+Use required lint checks for every rule lint can enforce. Put the remaining rules in `docs/agent/rules.md`. Fix violations without weakening or disabling checks.
+
+> ✅ Enforces import order with lint and fixes misordered imports.
+>
+> ❌ Puts import order only in `rules.md` or downgrades the lint error to make the build pass.
 
 **Use project scripts**
 
@@ -78,6 +92,14 @@ For every external file or dataset you download and use, save the download in `t
 > ✅ Saves the CSV in `tmp/` and records its URL and “used to calculate monthly sales totals.”
 >
 > ❌ Uses the CSV to calculate monthly sales totals and leaves it out of the source list.
+
+**Report background task progress**
+
+While waiting for a background task, send the user a status update every minute. Report what has finished, what is still running, or what is blocking progress.
+
+> ✅ While a build runs, the agent sends an update every minute, even if the status has stayed the same.
+>
+> ❌ The agent starts a five-minute build and sends its first update after the build finishes.
 
 ## Interface copy
 
@@ -127,9 +149,15 @@ When you find outdated documentation, verify the current behavior, correct the r
 
 Keep `docs/agent/rules.md` as the sole source of project-specific rules for agents. Link it from `AGENTS.md` and keep it current. Put implementation details in the relevant `docs/agent/` guide and user instructions in the relevant `docs/` guide.
 
+When saving something for future sessions, first check whether it tells agents how to work on this project. If it does, put it in `docs/agent/rules.md`. Use `memory.md` for context worth keeping that gives agents no instructions.
+
 > ✅ `docs/agent/rules.md` tells agents to pair each new API endpoint with an MCP endpoint. `docs/endpoints.md` shows users how to add endpoints.
 >
 > ❌ `docs/agent/rules.md` mixes the agent’s MCP requirement with the user’s endpoint setup steps.
+
+> ✅ Adds “Run the export check after changing the CSV format” to `docs/agent/rules.md`.
+>
+> ❌ Saves that instruction in `memory.md`, where agents looking up project rules may miss it.
 
 ## Feature completion and commits
 
