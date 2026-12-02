@@ -16,7 +16,6 @@ The first time you use `masterskill` in a project, put this instruction at the t
 
 > At the start of every agent session in this project, load `masterskill` before any other skill.
 
-> [!NOTE]
 > ✅ Adds the instruction to `AGENTS.md`. The next session loads `masterskill` first.
 >
 > ❌ Adds the instruction to the current plan. The next session starts without loading `masterskill`.
@@ -25,7 +24,6 @@ The first time you use `masterskill` in a project, put this instruction at the t
 
 **Open questions** — When a decision is unresolved, ask the user and wait for their answer before taking any step that depends on it.
 
-> [!NOTE]
 > ✅ The export format is unclear. The agent asks “CSV or XLSX?” and waits for the user’s answer.
 >
 > ❌ The export format is unclear. The agent picks CSV and starts building.
@@ -36,12 +34,10 @@ Before coding, write the proposed approach and steps in `plans/<plan-name>.md`. 
 
 Keep unstarted plans in `plans/open/`, active plans in `plans/`, and completed plans in `plans/done/`. When a plan changes status, move it and update `plans/STATE.md`.
 
-> [!NOTE]
 > ✅ One agent writes the export plan, marks it active, and records the finished CSV writer. The next agent finds the plan through `STATE.md`, verifies the writer, finishes the tests, and marks the plan complete.
 >
 > ❌ One agent builds the CSV writer and tracks progress in chat. The next agent starts from scratch and builds the writer again.
 
-> [!NOTE]
 > ✅ Moves the finished plan to `plans/done/` and updates its status and link.
 >
 > ❌ Marks the plan done but leaves it in `plans/`.
@@ -50,7 +46,6 @@ Keep unstarted plans in `plans/open/`, active plans in `plans/`, and completed p
 
 Highlight stale, broken, or partially working items. Report the fix or ask the user for a decision.
 
-> [!NOTE]
 > ✅ “MCP was already available. I corrected the outdated guidance in `AGENTS.md`.”
 >
 > ❌ “`AGENTS.md` still lists MCP as a stretch goal. I left it unchanged.”
@@ -61,7 +56,6 @@ Highlight stale, broken, or partially working items. Report the fix or ask the u
 
 Before coding, read `codestyle/STYLE.md` and follow its guidance for the language and framework in use. If the file or a relevant guide is missing, warn the user and continue.
 
-> [!NOTE]
 > ✅ The agent follows the TypeScript guide, warns that the React guide is missing, and continues coding.
 >
 > ❌ The agent finds the TypeScript guide but stops work because the React guide is missing.
@@ -70,7 +64,6 @@ Before coding, read `codestyle/STYLE.md` and follow its guidance for the languag
 
 Use required lint checks for every rule lint can enforce. Put the remaining rules in `docs/agent/rules.md`. Fix violations without weakening or disabling checks.
 
-> [!NOTE]
 > ✅ Enforces import order with lint and fixes misordered imports.
 >
 > ❌ Puts import order only in `rules.md` or downgrades the lint error to make the build pass.
@@ -81,7 +74,6 @@ Use scripts for repeated file searches, vector generation, resource downloads, d
 
 Reuse or create scripts in `scripts/` using a project-appropriate language. List each script’s purpose and run command in `scripts/SCRIPTS.md`. Link the index from `AGENTS.md`.
 
-> [!NOTE]
 > ✅ The agent scripts a dataset update, documents it in `SCRIPTS.md`, and tests it on sample data.
 >
 > ❌ The agent runs the update directly against live data.
@@ -90,7 +82,6 @@ Reuse or create scripts in `scripts/` using a project-appropriate language. List
 
 Store temporary files, large working files, and intermediate outputs in `tmp/`. Add `/tmp/` to `.gitignore` and delete each file when its job is done.
 
-> [!NOTE]
 > ✅ The agent extracts an archive into `tmp/`, saves the final output, and deletes the extracted files.
 >
 > ❌ The agent extracts the same archive into the project root and commits the extracted files.
@@ -99,7 +90,6 @@ Store temporary files, large working files, and intermediate outputs in `tmp/`. 
 
 For every external file or dataset you download and use, save the download in `tmp/`. In `docs/data/SOURCES.md`, record where you got it and what you used it for. Update the entry if either changes.
 
-> [!NOTE]
 > ✅ Saves the CSV in `tmp/` and records its URL and “used to calculate monthly sales totals.”
 >
 > ❌ Uses the CSV to calculate monthly sales totals and leaves it out of the source list.
@@ -108,7 +98,6 @@ For every external file or dataset you download and use, save the download in `t
 
 While waiting for a background task, send the user a status update every minute. Report what has finished, what is still running, or what is blocking progress.
 
-> [!NOTE]
 > ✅ While a build runs, the agent sends an update every minute, even if the status has stayed the same.
 >
 > ❌ The agent starts a five-minute build and sends its first update after the build finishes.
@@ -119,7 +108,6 @@ While waiting for a background task, send the user a status update every minute.
 
 Use icons and short labels. Add text only when it is essential to understand the interface or take an action.
 
-> [!NOTE]
 > ✅ The button shows a report icon and the label “Preview.”
 >
 > ❌ The button says “Preview report” with the subtitle “Text generated, content not human verified, research ongoing.”
@@ -130,7 +118,6 @@ Use icons and short labels. Add text only when it is essential to understand the
 
 Put human guides directly in `docs/` and agent guides in `docs/agent/`. Link to `docs/agent/` from `AGENTS.md`. Organize each guide by topic, keep it concise, and update the relevant section to match the implementation.
 
-> [!NOTE]
 > ✅ For a new CSV export, the agent writes user steps in `docs/export.md` and implementation details in `docs/agent/export.md`.
 >
 > ❌ The agent appends user steps, backend details, and repeated explanations to `docs/export.md`.
@@ -139,7 +126,6 @@ Put human guides directly in `docs/` and agent guides in `docs/agent/`. Link to 
 
 Keep `README.md` brief. Explain what the project does, show how to get started, and link to `docs/` for details. In `AGENTS.md`, link to `README.md` and instruct agents to update it whenever implementation changes affect what it says.
 
-> [!NOTE]
 > ✅ The install command changes. Following `AGENTS.md`, the agent replaces the old command in the README quick start.
 >
 > ❌ The install command changes. The agent updates its own setup notes while the README still sends users through the old steps.
@@ -148,7 +134,6 @@ Keep `README.md` brief. Explain what the project does, show how to get started, 
 
 Create `AGENTS.md` and `CLAUDE.md` in the project root. Maintain shared instructions in `AGENTS.md`. Put `@AGENTS.md` in `CLAUDE.md` so Claude loads the current instructions automatically.
 
-> [!NOTE]
 > ✅ The agent updates the plan index link in `AGENTS.md`. Claude picks up the new link through `@AGENTS.md`.
 >
 > ❌ The agent copies the link into both files, then updates only `AGENTS.md` when the index moves.
@@ -157,7 +142,6 @@ Create `AGENTS.md` and `CLAUDE.md` in the project root. Maintain shared instruct
 
 When you find outdated documentation, verify the current behavior, correct the relevant passage, and tell the user what changed.
 
-> [!NOTE]
 > ✅ The guide lists `npm start`. The agent verifies `npm run dev` starts the app, updates the guide, and reports the correction.
 >
 > ❌ The agent spots the outdated command and tells the user the guide needs an update, leaving `npm start` in place.
@@ -168,12 +152,10 @@ Keep `docs/agent/rules.md` as the sole source of project-specific rules for agen
 
 When saving something for future sessions, first check whether it tells agents how to work on this project. If it does, put it in `docs/agent/rules.md`. Use `memory.md` for context worth keeping that gives agents no instructions.
 
-> [!NOTE]
 > ✅ `docs/agent/rules.md` tells agents to pair each new API endpoint with an MCP endpoint. `docs/endpoints.md` shows users how to add endpoints.
 >
 > ❌ `docs/agent/rules.md` mixes the agent’s MCP requirement with the user’s endpoint setup steps.
 
-> [!NOTE]
 > ✅ Adds “Run the export check after changing the CSV format” to `docs/agent/rules.md`.
 >
 > ❌ Saves that instruction in `memory.md`, where agents looking up project rules may miss it.
@@ -184,7 +166,6 @@ When saving something for future sessions, first check whether it tells agents h
 
 Use the bundled `caveman-commit` reference to write each commit message. Keep the Git author as the sole author.
 
-> [!NOTE]
 > ✅ The agent writes `feat(export): add CSV download` and leaves attribution to Git’s author field.
 >
 > ❌ The agent writes the same subject and adds a `Co-authored-by` trailer.
@@ -193,7 +174,6 @@ Use the bundled `caveman-commit` reference to write each commit message. Keep th
 
 Keep `.gitignore` current. When a feature is complete, automatically commit only its changes. Follow **Write single-author commit messages** for the commit message and authorship.
 
-> [!NOTE]
 > ✅ CSV export is complete. The agent ignores the export cache and commits the feature as `feat(export): add CSV download`, using `caveman-commit` and a single author.
 >
 > ❌ CSV export is complete. The agent commits the cache with the feature, uses `misc updates` as the message, and adds a `Co-authored-by` trailer.
@@ -204,7 +184,6 @@ Keep `.gitignore` current. When a feature is complete, automatically commit only
 
 Start with the user’s idea and the role the result serves in the project. Use references for inspiration. Choose content and structure that fit the project as a whole.
 
-> [!NOTE]
 > ✅ For a setup screen, the agent borrows a reference’s clear typography and arranges the steps around the app’s setup flow.
 >
 > ❌ For the same screen, the agent copies the reference’s hero, cards, and testimonials, then fills them with setup instructions.
@@ -213,7 +192,6 @@ Start with the user’s idea and the role the result serves in the project. Use 
 
 Use the conversation to understand what to build. Write UI copy for the person using the product. Include wording or findings from chat only when the user explicitly asks to display them.
 
-> [!NOTE]
 > ✅ After a chat about duplicate uploads, the UI shows “File already uploaded” when someone selects the same file twice.
 >
 > ❌ The upload screen says “During testing, we found that users sometimes upload the same file twice.”
