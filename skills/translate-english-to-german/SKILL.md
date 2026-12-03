@@ -1,15 +1,17 @@
 ---
-name: translate-to-german
-description: Translate a supplied text or file into German with a translator agent and an independent verifier agent, changing only the text. Use for professional or official documents where accuracy, matching tone, consistent terminology, and no invented content matter.
+name: translate-english-to-german
+description: Translate English text or files into German for Germany (de-DE) with a translator agent and an independent verifier. Use for professional or official documents that need accurate translation and preservation of format and tone.
 ---
 
-# Translate to German
+# Translate English to German
 
-The user supplies text or a file in any source language. A translator agent translates it into German and a verifier agent checks it independently. Return the German text or file with a review. Paths in this file are relative to this skill's folder, except `tmp/`, which is in the user's project. Pass absolute paths to subagents. Use a working Python 3 executable for script commands.
+A translator agent translates the source and a verifier agent checks it independently. Return the German text or file with a review. Paths in this file are relative to this skill's folder, except `tmp/`, which is in the user's project. Pass absolute paths to subagents. Use a working Python 3 executable for script commands.
 
 ## 1. Prepare
 
 **Read the source first.** Read all of it and name its language. Work in `tmp/translation/<name>/` (git-ignored) and keep an untouched copy of the original there as `source.<ext>`.
+
+**Source routing.** Translate English → German (`de-DE`). Clarify mismatched or materially mixed input.
 
 **Edit only the text.** Prepare by format:
 

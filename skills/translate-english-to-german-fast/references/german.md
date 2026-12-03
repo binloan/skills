@@ -7,7 +7,9 @@ Decided for this project:
 - Formal register: Sie. Informal: du, always lower case.
 - Gendered terms: formal text uses the slash form with hyphen where it reads cleanly (`Mitarbeiter/-innen`). Use the slash form only on nouns. Keep articles and pronouns in a single form. Edge cases and informal text use the generic masculine.
 - Instructions keep the form of the source: an imperative stays an imperative, an infinitive stays an infinitive.
-- Keep currency symbols and codes, section numbering, and layout. Numbers take German separators.
+- Keep section numbering and layout.
+- **Preserve numeric values.** Use target-locale separators in prose. Preserve the value, precision, currency, and units. Keep numeric IDs as written.
+- **Make dates unambiguous.** Spell out the month in prose when a numeric date could be misread. Keep required field formats. Flag unresolved dates without guessing.
 - VAT: `MwSt.` in everyday text, `USt.` in business and tax text.
 - Terms with legal or tax weight go into the report for review.
 

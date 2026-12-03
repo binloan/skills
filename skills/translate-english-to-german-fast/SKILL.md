@@ -1,11 +1,13 @@
 ---
-name: translate-to-german-fast
-description: Quickly translate pasted text or a DOCX, Markdown, plain text, or HTML file into natural German. Use for quick German translation in the active session with a brief self-check and structure checks for files.
+name: translate-english-to-german-fast
+description: Quickly translate English text or a DOCX, Markdown, plain text, or HTML file into German for Germany (de-DE) with a brief self-check and structure checks for files.
 ---
 
-# Translate to German Fast
+# Translate English to German Fast
 
 ## 1. Translate
+
+**Source routing.** Translate English → German (`de-DE`). Clarify mismatched or materially mixed input.
 
 **Work in this session.** Read the source and translate it directly with zero subagents. Keep decisions about register and terminology in context.
 

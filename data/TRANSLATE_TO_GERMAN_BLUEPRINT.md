@@ -1,6 +1,6 @@
-# translate-to blueprint
+# Translate to German blueprint
 
-This document is the maintainer's source of truth for the `translate-to-<target>` skills. It tells an agent how to turn the upstream skill into a family of per-target-language skills. Keep it outside the installed skills. Follow the [Skill production rules](MASTERSKILL_BLUEPRINT.md#skill-production-rules) for wording, rule titles, and review with the user.
+This document records the design and validation of `translate-english-to-german` and `translate-english-to-german-fast`. Follow the [Skill production rules](MASTERSKILL_BLUEPRINT.md#skill-production-rules) when updating them. See the [US English blueprint](TRANSLATE_TO_US_ENGLISH_BLUEPRINT.md) for the reverse direction.
 
 ## Source
 
@@ -15,7 +15,31 @@ Upstream is about 67 KB across 6 reference files, 2 test scripts, and a 494-line
 
 ## How the skill is used
 
-The user invokes `translate-to-german` and supplies a source: pasted text or a file. The skill fixes the target language. The source language is detected. Pasted text is treated as a `.txt` source and the translation is returned in chat.
+The user supplies English text or a supported file. The output uses German for Germany (`de-DE`). Pasted text is returned in chat.
+
+## Source routing
+
+**Source routing.** Translate English → German (`de-DE`). Clarify mismatched or materially mixed input.
+
+> ✅ Flag French input and ask how to proceed.
+>
+> ❌ Translate it under English → German.
+
+## Dates
+
+**Make dates unambiguous.** Spell out the month in prose when a numeric date could be misread. Keep required field formats. Flag unresolved dates without guessing.
+
+> ✅ Keep `03/04/2026` and flag it when the source gives no date convention.
+>
+> ❌ Assume it means March 4.
+
+## Numbers
+
+**Preserve numeric values.** Use target-locale separators in prose. Preserve the value, precision, currency, and units. Keep numeric IDs as written.
+
+> ✅ `1.250,00 EUR` → `1,250.00 EUR` when translating into US English.
+>
+> ❌ `1.250,00 EUR` → `1,250.00 USD`.
 
 ## Goals
 
@@ -44,7 +68,7 @@ The user invokes `translate-to-german` and supplies a source: pasted text or a f
 | 3 | Typesetting | Dropped. Return the source's own format with only the text changed. |
 | 4 | Chunking | Chunks are translated in order by the same translator so the glossary carries over. |
 | 5 | Naming | `translate-to-<target>`, in English lowercase. |
-| 6 | Editing `.docx` | Extract, translate, and inject segments with `skills/translate-to-german/scripts/docx_text.py`. Human-text runs passed final structure checks. Visual rendering in Word and LibreOffice remains open. |
+| 6 | Editing `.docx` | Extract, translate, and inject segments with `skills/translate-english-to-german/scripts/docx_text.py`. Human-text runs passed final structure checks. Visual rendering in Word and LibreOffice remains open. |
 | 7 | German variant | de-DE with `ß`. |
 | 8 | Address | Formal register uses Sie. Informal register uses du. The profile decides which, and asks when the source gives no cue. |
 | 9 | Gendered terms | All formal-register text, including letters, reports, and contracts, uses the slash form with hyphen, such as `Mitarbeiter/-innen`. Informal register keeps the generic masculine. |
@@ -146,7 +170,7 @@ Ask the user and record each answer here before generating dependent instruction
 
 ## Target skill
 
-Build `skills/translate-to-german/` first, in the same layout as the other skills. Each later language is a copy of that folder with its own name, description, and language file. Add a generator only if copies start to drift.
+Build `skills/translate-english-to-german/` first, in the same layout as the other skills. Each later language is a copy of that folder with its own name, description, and language file. Add a generator only if copies start to drift.
 
 ```
 SKILL.md
@@ -242,7 +266,7 @@ Status after the first build:
 
 1. Done. Read this document and the upstream files.
 2. Done. `docx_text.py` and `check_structure.py` are tested and listed in the [script index](../scripts/SCRIPTS.md). Visual rendering in Word and LibreOffice and a document authored in Word remain open.
-3. Done. The skill, licence files, and German reference exist in `skills/translate-to-german/`. The Text3 trial prompted one clarification to confine slash forms to nouns.
+3. Done. The skill, licence files, and German reference exist in `skills/translate-english-to-german/`. The Text3 trial prompted one clarification to confine slash forms to nouns.
 4. Done. Completed the human-text runs listed under Status, ran the blind `Text1-errors` check, and tested a French input.
 5. Done. The [README](../README.md) lists the German skill. A later language copies the folder and needs its own name, description, and language file.
 
@@ -258,8 +282,8 @@ Status after the first build:
 
 ## Fast German skill
 
-`translate-to-german-fast` is a separately installable skill for direct translation. Its entry point uses short named rules and paired examples for register, factual fidelity, and document structure.
+`translate-english-to-german-fast` is a separately installable skill for direct translation. Its entry point uses short named rules and paired examples for register, factual fidelity, and document structure.
 
 - Translate and self-check in the active session with zero subagents. Keep routine decisions in context and return pasted text directly in chat.
-- Snapshot the German reference, Python helpers, upstream licence, and notice from `translate-to-german`. For files, use the same DOCX segment handling and final structure checks. Put material uncertainties in a brief delivery note.
+- Snapshot the German reference, Python helpers, upstream licence, and notice from `translate-english-to-german`. For files, use the same DOCX segment handling and final structure checks. Put material uncertainties in a brief delivery note.
 - Use the local human-authored fixtures described under [Test material](#test-material). See the [fast skill plan](../plans/translate-to-german-fast.md) for verification and timing results.
