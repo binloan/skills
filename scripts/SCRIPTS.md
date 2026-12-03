@@ -1,6 +1,6 @@
 # Project scripts
 
-Run these commands from the repository root. All four translation skills ship with these scripts. Use the path for the installed skill and pass `--lang de-DE` for German or `--lang en-US` for US English when injecting DOCX text.
+Run these commands from the repository root. Each translation skill ships with the two document helpers. Use the path for the installed skill and pass `--lang de-DE` for German or `--lang en-US` for US English when injecting DOCX text.
 
 | Script | Purpose | Example |
 | --- | --- | --- |

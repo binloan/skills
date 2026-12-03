@@ -1,6 +1,6 @@
 # Skills
 
-Skills for building features, reorganizing existing projects, and translating documents from English into German or German into US English.
+Skills for building features, reorganizing existing projects, and translating documents from English or Korean into German and from German into US English.
 
 ## Install
 
@@ -13,6 +13,8 @@ npx skills add binloan/skills --skill translate-english-to-german
 npx skills add binloan/skills --skill translate-english-to-german-fast
 npx skills add binloan/skills --skill translate-german-to-us-english
 npx skills add binloan/skills --skill translate-german-to-us-english-fast
+npx skills add binloan/skills --skill translate-korean-to-german
+npx skills add binloan/skills --skill translate-korean-to-german-fast
 ```
 
 To install from a local checkout, replace `binloan/skills` with the path to that checkout.
@@ -56,6 +58,18 @@ Get a translation with an independent review. See the [US English translation gu
 > Use translate-german-to-us-english-fast to translate this German text into US English.
 
 Get a direct translation with a brief self-check. See the [US English translation guide](docs/translate-to-us-english.md) for both workflows.
+
+### translate-korean-to-german
+
+> Use translate-korean-to-german to translate this Korean document into German.
+
+Get a translation with an independent review. See the [Korean-to-German translation guide](docs/translate-korean-to-german.md) for supported formats.
+
+### translate-korean-to-german-fast
+
+> Use translate-korean-to-german-fast to translate this Korean text into German.
+
+Get a direct translation with a brief self-check. See the [Korean-to-German translation guide](docs/translate-korean-to-german.md) for both workflows.
 
 ## Rules
 
